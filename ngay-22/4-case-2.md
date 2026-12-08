@@ -1,4 +1,4 @@
-# 4 · Case study 2 — <!-- Điền tên case -->
+# 4 · Case study 2 — Thuật toán rủi ro sức khỏe (Optum) đánh giá thấp nhu cầu của người bệnh da đen
 
 > Brief Case theo [Bước 3a](../docs/04-brief-case.md), rồi Harm Map Worksheet theo [Bước 3b](../docs/05-harm-map.md). Cùng ngành với các case khác, khác sự kiện. Xem [ví dụ Amazon](../docs/02-example.md).
 
@@ -6,26 +6,26 @@
 
 | Mục | Nội dung |
 |---|---|
-| 1. Tổ chức / sản phẩm AI | <!-- Điền --> |
-| 2. Thời gian, địa điểm / bối cảnh | <!-- Điền --> |
-| 3. AI được dùng để làm gì | <!-- Điền --> |
-| 4. Vấn đề hoặc sự kiện đáng chú ý | <!-- Điền: đã xảy ra hay nguy cơ được phân tích --> |
-| 5. Số liệu có nguồn | <!-- Điền: <con số> <đo điều gì>, <phạm vi/thời gian> [số nguồn] --> |
-| 6. Nguồn | <!-- Điền: [1] Tên bài · đơn vị đăng · ngày đăng · đường dẫn --> |
-| 7. Phân biệt bằng chứng và nhận định | <!-- Điền: Đã xác nhận: … · Nhận định của tôi: … · Chưa có bằng chứng: … --> |
+| 1. Tổ chức / sản phẩm AI | Thuật toán chấm điểm rủi ro sức khỏe thương mại, dùng để chọn người bệnh vào chương trình quản lý chăm sóc nguy cơ cao. Nhà sản xuất được AI Incident Database ghi là Optum ("Alleged developer") [2]; Berkeley News chỉ gọi là "the software manufacturer" [1]. Nơi triển khai: một bệnh viện học thuật lớn ở Mỹ không nêu tên [1][2] |
+| 2. Thời gian, địa điểm / bối cảnh | Nghiên cứu của UC Berkeley và Chicago Booth (Obermeyer, Powers, Vogeli, Mullainathan) công bố trên tạp chí Science tháng 10/2019 [1] · Mỹ · Bệnh viện dùng điểm rủi ro của thuật toán để quyết định ai được đưa vào chương trình chăm sóc nguy cơ cao ("high-risk health care management programs") [1] |
+| 3. AI được dùng để làm gì | Dự đoán "risk" (rủi ro) của từng người bệnh dựa trên **chi phí y tế** để xác định ai cần chăm sóc thêm; người có điểm cao nhất (Berkeley News ghi ngưỡng là "top 97%") được tự động ghi danh vào chương trình [1] |
+| 4. Vấn đề hoặc sự kiện đáng chú ý | **Đã xảy ra (đo được trong nghiên cứu):** ở cùng một mức điểm rủi ro, người bệnh da đen ốm hơn đáng kể so với người bệnh da trắng ("black patients were much sicker at a given level of the algorithm's predicted risk") [1]. Nguyên nhân được nghiên cứu chỉ ra: thuật toán dùng chi phí y tế làm thước đo nhu cầu, nên nhóm vốn được chi tiêu y tế ít hơn bị đánh giá là ít cần chăm sóc hơn [1]. Khi huấn luyện lại với biến khác (chi phí tránh được, số bệnh mạn tính), thiên lệch giảm đáng kể [1] |
+| 5. Số liệu có nguồn | • 43 539 người bệnh da trắng và 6 079 người bệnh da đen trong dữ liệu nghiên cứu, tại một bệnh viện học thuật [1] <br> • Tỷ lệ người da đen trong nhóm được tự động ghi danh tăng từ 18% lên 47% khi điều chỉnh để thuật toán không còn thiên lệch [1] <br> • Nhóm thuật toán này ảnh hưởng tới quyết định chăm sóc của "over a hundred million Americans" (hơn một trăm triệu người Mỹ) [1] <br> • Ngưỡng tự động ghi danh: "top 97%" điểm rủi ro, theo cách viết của [1] |
+| 6. Nguồn | [1] Kara Manke · "Widely used health care prediction algorithm biased against black people" · Berkeley News (UC Berkeley) · 24/10/2019 · https://news.berkeley.edu/2019/10/24/widely-used-health-care-prediction-algorithm-biased-against-black-people/ <br> [2] "Incident 124: Optum Algorithmic Health Risk Scores Reportedly Underestimated Black Patients' Needs" · AI Incident Database (Responsible AI Collaborative) · ngày sự cố 24/10/2019, truy cập 08/12/2026 · https://incidentdatabase.ai/cite/124/ <br> Nghiên cứu gốc (chưa mở được bản đầy đủ, không dùng làm nguồn số liệu): Obermeyer Z. và cộng sự, "Dissecting racial bias in an algorithm used to manage the health of populations", Science 366(6464):447, DOI 10.1126/science.aax2342 |
+| 7. Phân biệt bằng chứng và nhận định | **Đã xác nhận** ([1], [2]): thuật toán dùng chi phí y tế làm thước đo rủi ro; ở cùng một điểm, người bệnh da đen ốm hơn; điều chỉnh thiên lệch sẽ đưa tỷ lệ người da đen trong nhóm tự động ghi danh từ 18% lên 47%; thay biến đích giúp giảm thiên lệch đáng kể. AI Incident Database xếp sự việc là sự cố AI. <br> **Nhận định của tôi:** lỗi nằm ở việc chọn đại lượng để dự đoán, không phải ở chỗ mô hình "thấy" chủng tộc: chi phí phản ánh ai được chi tiêu y tế, không phản ánh ai cần chăm sóc. Vì vậy kiểm tra độ chính xác dự đoán chi phí sẽ không phát hiện ra lỗi; phải kiểm kết quả theo nhóm người bệnh. Tôi cho rằng cơ chế tự động ghi danh khiến thiên lệch đi thẳng vào quyết định mà không có người xem lại; đây là suy luận. <br> **Chưa có bằng chứng:** bao nhiêu người bệnh cụ thể đã bị loại khỏi chương trình và sức khỏe của họ bị ảnh hưởng thế nào; nhà sản xuất có đúng là Optum hay không ([1] không nêu tên, [2] ghi là cáo buộc); số bệnh viện đang dùng thuật toán này; thuật toán có dùng machine learning hay mô hình thống kê đơn giản (nguồn gọi chung là "algorithm"); các con số định lượng trong bài gốc trên Science (tôi chưa mở được bản đầy đủ). |
 
 ## Harm Map Worksheet
 
 | Trường | Phân tích của tôi |
 |---|---|
-| 1. High risk moment | <!-- Điền --> |
-| 2. Stakeholder bị ảnh hưởng | <!-- Điền --> |
-| 3. Failure mode | <!-- Điền: kiểu lỗi trong 8 kiểu + căn cứ --> |
-| 4. Layer bắt đầu lỗi | <!-- Điền: lớp + căn cứ, hoặc "Chưa đủ dữ liệu. Giả thuyết: …" --> |
-| 5. Harm xảy ra là gì? | <!-- Điền: tổn hại với từng bên; đã xảy ra hay nguy cơ --> |
-| 6. Harm lens | <!-- Điền --> |
-| 7. Severity | <!-- Điền, hoặc: Chưa đủ dữ liệu để đánh giá --> |
-| 8. Scale | <!-- Điền, hoặc: Chưa đủ dữ liệu để đánh giá --> |
-| 9. Probability | <!-- Điền, hoặc: Chưa đủ dữ liệu để đánh giá --> |
-| 10. Frequency | <!-- Điền, hoặc: Chưa đủ dữ liệu để đánh giá --> |
-| 11. Vì sao? | <!-- Điền: lý do cho các mức ở trường 7–10, dẫn về nguồn --> |
+| 1. High risk moment | Lúc thuật toán chấm điểm rủi ro cho từng người bệnh và **người có điểm cao nhất được tự động ghi danh** vào chương trình chăm sóc nguy cơ cao [1], trước khi bác sĩ nào xem lại nhu cầu thực tế của người bệnh bị điểm thấp |
+| 2. Stakeholder bị ảnh hưởng | (a) Người bệnh da đen có nhu cầu chăm sóc cao nhưng bị chấm điểm thấp (không dùng sản phẩm); (b) người bệnh nói chung trong hệ thống, vì suất vào chương trình được phân bổ sai; (c) bác sĩ, nhân viên quản lý chăm sóc dựa vào danh sách do thuật toán tạo; (d) bệnh viện triển khai; (e) nhà sản xuất phần mềm (theo [2] là Optum) |
+| 3. Failure mode | **Thiên lệch (bias / fairness)**, có căn cứ: ở cùng mức điểm, người bệnh da đen "much sicker" hơn người bệnh da trắng; tỷ lệ người da đen trong nhóm tự động ghi danh là 18% thay vì 47% nếu không thiên lệch [1]. Cơ chế đúng như cột "hay xảy ra khi" của slide: dùng **biến proxy** (chi phí thay cho nhu cầu) [1] |
+| 4. Layer bắt đầu lỗi | **Model, cụ thể là cách chọn nhãn huấn luyện (có căn cứ):** [1] viết thuật toán "encode racial bias by using health care costs to determine patient 'risk'" và việc đổi biến đích làm giảm thiên lệch đáng kể. **Giả thuyết thêm: lớp giao diện / quy trình:** cơ chế tự động ghi danh theo ngưỡng [1] làm điểm số trở thành quyết định mà không có bước người xem lại; nguồn không mô tả có bước kiểm tra thủ công nào hay không. |
+| 5. Harm xảy ra là gì? | (a) Người bệnh da đen: **đã xảy ra** việc bị chấm điểm thấp hơn nhu cầu thực tế và ít được tự động ghi danh hơn (18% so với 47%) [1]; việc từng người bị bỏ lỡ chăm sóc và sức khỏe xấu đi là **nguy cơ**, nguồn không đo. <br> (b) Người bệnh nói chung: **nguy cơ** suất chăm sóc thêm không đến đúng người cần nhất. <br> (c) Bác sĩ, nhân viên quản lý chăm sóc: **nguy cơ** làm việc trên danh sách đã lệch mà không biết, vì điểm số trông khách quan. <br> (d) Bệnh viện: **nguy cơ** phân bổ nguồn lực sai và rủi ro pháp lý về phân biệt đối xử. <br> (e) Nhà sản xuất: **nguy cơ** uy tín; [2] liệt kê các bài báo về việc cơ quan quản lý ở New York điều tra (tôi chưa đọc bài đó nên không dùng làm số liệu). |
+| 6. Harm lens | Opportunity loss (mất cơ hội được chăm sóc thêm) · Dignity loss (bị đối xử khác vì chủng tộc) · Injury (nguy cơ sức khỏe xấu đi do không được chăm sóc kịp) |
+| 7. Severity | **Cao.** [1] mô tả người bệnh da đen "much sicker at a given level of the algorithm's predicted risk" và thuật toán quyết định quyền vào "high-risk health care management programs": thiên lệch chạm trực tiếp tới tiếp cận chăm sóc của nhóm người bệnh nặng. Không chấm Nghiêm trọng vì nguồn không ghi nhận hậu quả sức khỏe cụ thể. |
+| 8. Scale | Trong nghiên cứu: 6 079 người bệnh da đen và 43 539 người bệnh da trắng tại một bệnh viện [1]. Phạm vi của loại thuật toán này: ảnh hưởng tới quyết định chăm sóc của "over a hundred million Americans" [1]. Số người bị loại sai khỏi chương trình: Chưa đủ dữ liệu để đánh giá. |
+| 9. Probability | Lệch **có hệ thống**, không ngẫu nhiên: trong nhóm được tự động ghi danh, người da đen chỉ chiếm 18% so với 47% nếu thuật toán không thiên lệch [1], tức mỗi lần thuật toán chạy theo cách thiết kế hiện tại, thiên lệch đều xuất hiện. Xác suất một người bệnh da đen cụ thể bị bỏ sót: Chưa đủ dữ liệu để đánh giá. |
+| 10. Frequency | Chưa đủ dữ liệu để đánh giá |
+| 11. Vì sao? | Severity và Scale dẫn câu và số liệu trong [1] (người bệnh da đen "much sicker" ở cùng điểm; 6 079 / 43 539 người bệnh; "over a hundred million Americans"). Probability dựa trên con số 18% so với 47% [1], cho thấy lỗi lặp lại do thiết kế chứ không phải sự cố đơn lẻ, nhưng nguồn không cho tỷ lệ ở mức từng người. Frequency không chấm được vì [1] và [2] không cho biết thuật toán được chạy bao lâu một lần, đã dùng bao lâu, hay mỗi năm bao nhiêu người bệnh được chấm điểm. Tôi không dùng các con số định lượng của bài gốc trên Science vì chưa mở được bản đầy đủ để đối chiếu. |
